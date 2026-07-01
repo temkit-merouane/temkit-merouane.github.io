@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temkit Merouane — Data Analyste &amp; Chef de Projet Data</title>
+<meta name="description" content="Temkit Merouane — Data Analyste &amp; Chef de Projet Data. Automatisation, BI et conception d'outils d'aide à la décision.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --black:      #121212;
+    --charcoal:   #1b1b1b;
+    --gray-900:   #262626;
+    --gray-700:   #52504c;
+    --gray-600:   #6f6d68;
+    --gray-500:   #8f8d88;
+    --gray-300:   #d6d3cc;
+    --gray-200:   #e7e4dd;
+    --gray-100:   #f3f1ec;
+    --white:      #fbfaf7;
+
+    --sb-text:    #f0eee8;
+    --sb-text-2:  #a9a7a0;
+    --sb-line:    #333330;
+
+    --serif: "Fraunces", Georgia, serif;
+    --sans:  "Inter", -apple-system, sans-serif;
+    --mono:  "IBM Plex Mono", ui-monospace, monospace;
+
+    --sidebar-w: 340px;
+    --ease: cubic-bezier(.4,0,.2,1);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--white);
+    color:var(--gray-900);
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:17.5px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--black); color:var(--white); }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  :focus-visible{ outline:2px solid var(--black); outline-offset:3px; }
+
+  /* ================= SIDEBAR ================= */
+
+  .sidebar{
+    position:fixed;
+    top:0; left:0;
+    width:var(--sidebar-w);
+    height:100vh;
+    background:var(--black);
+    color:var(--sb-text);
+    padding:52px 40px;
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+    z-index:20;
+  }
+
+  .avatar{
+    width:104px; height:104px;
+    border-radius:50%;
+    overflow:hidden;
+    border:1px solid var(--sb-line);
+    padding:4px;
+  }
+  .avatar img{
+    width:100%; height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    filter:grayscale(100%) contrast(1.05);
+    display:block;
+  }
+
+  .sb-name{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:29px;
+    line-height:1.15;
+    margin-top:26px;
+    color:var(--sb-text);
+    letter-spacing:0.005em;
+  }
+
+  .sb-role{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--sb-text-2);
+    margin-top:12px;
+  }
+
+  .sb-tag{
+    font-size:14px;
+    color:var(--sb-text-2);
+    margin-top:14px;
+    line-height:1.6;
+    font-weight:300;
+    max-width:26ch;
+  }
+
+  nav.sb-nav{
+    margin-top:46px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .sb-nav a{
+    position:relative;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--sb-text-2);
+    padding:11px 0 11px 22px;
+    transition:color .25s var(--ease), padding-left .25s var(--ease);
+  }
+  .sb-nav a::before{
+    content:"";
+    position:absolute;
+    left:0; top:50%;
+    width:12px; height:1px;
+    background:var(--sb-text-2);
+    transform:translateY(-50%) scaleX(0.5);
+    transform-origin:left;
+    transition:background .25s var(--ease), transform .25s var(--ease), width .25s var(--ease);
+  }
+  .sb-nav a:hover{ color:var(--sb-text); padding-left:26px; }
+  .sb-nav a:hover::before{ transform:translateY(-50%) scaleX(1); }
+  .sb-nav a.active{ color:var(--sb-text); padding-left:26px; }
+  .sb-nav a.active::before{
+    background:var(--sb-text);
+    width:18px;
+    transform:translateY(-50%) scaleX(1);
+  }
+
+  .sb-contact{
+    margin-top:auto;
+    padding-top:40px;
+    border-top:1px solid var(--sb-line);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .sb-contact a, .sb-contact span{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--sb-text-2);
+    transition:color .2s var(--ease);
+  }
+  .sb-contact a:hover{ color:var(--sb-text); }
+
+  /* mobile top bar + hamburger (hidden on desktop) */
+  .sb-topbar{ display:none; }
+  .sb-toggle{ display:none; }
+  .sb-menu{ display:contents; }
+  .sb-menu-inner{ display:contents; }
+
+  /* ================= MAIN CONTENT ================= */
+
+  main{
+    margin-left:var(--sidebar-w);
+    max-width:760px;
+    padding:88px 64px 100px;
+  }
+
+  section{
+    padding-bottom:76px;
+    margin-bottom:76px;
+    border-bottom:1px solid var(--gray-200);
+  }
+  section:last-of-type{ border-bottom:none; margin-bottom:0; }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gray-600);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px; height:1px;
+    background:var(--gray-500);
+  }
+
+  h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(28px,3.2vw,36px);
+    color:var(--black);
+    letter-spacing:0.002em;
+    margin-bottom:34px;
+  }
+
+  /* hero (top of main) */
+
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(40px,5vw,58px);
+    line-height:1.06;
+    color:var(--black);
+  }
+  .hero .sub{
+    font-family:var(--mono);
+    font-size:14.5px;
+    letter-spacing:0.06em;
+    color:var(--gray-600);
+    margin-top:16px;
+  }
+  .hero .lede{
+    max-width:60ch;
+    margin-top:28px;
+    font-size:18px;
+    color:var(--gray-700);
+    font-weight:300;
+    line-height:1.8;
+  }
+
+  .stats{
+    display:flex;
+    gap:52px;
+    margin-top:50px;
+    flex-wrap:wrap;
+  }
+  .stat .num{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(30px,3.6vw,40px);
+    color:var(--black);
+    line-height:1;
+  }
+  .stat .label{
+    margin-top:9px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--gray-600);
+    max-width:20ch;
+  }
+
+  /* profil */
+  .profil p{ max-width:66ch; font-size:17.5px; color:var(--gray-700); font-weight:300; }
+  .profil p + p{ margin-top:16px; }
+
+  /* timeline */
+  .tl-item{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:28px;
+    padding:32px 0;
+    border-top:1px solid var(--gray-200);
+    transition:transform .35s var(--ease);
+  }
+  .tl-item:first-child{ border-top:none; padding-top:0; }
+  .tl-item:hover{ transform:translateX(6px); }
+
+  .tl-ref{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--gray-600);
+    letter-spacing:0.03em;
+    padding-top:3px;
+  }
+  .tl-ref .range{ display:block; color:var(--gray-500); margin-top:6px; font-size:11.5px; }
+
+  .tl-role{ font-family:var(--serif); font-size:21px; font-weight:600; color:var(--black); }
+  .tl-org{ font-size:14.5px; color:var(--gray-600); margin-top:5px; font-weight:400; }
+
+  .tl-points{ margin-top:17px; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .tl-points li{
+    position:relative; padding-left:20px;
+    font-size:15.5px; color:var(--gray-700); font-weight:300; line-height:1.7;
+  }
+  .tl-points li::before{ content:"—"; position:absolute; left:0; color:var(--gray-500); }
+  .tl-points strong{ color:var(--black); font-weight:600; }
+
+  /* skills */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:38px;
+  }
+  .skill-cat h3{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gray-600);
+    margin-bottom:16px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--gray-200);
+  }
+  .skill-cat ul{ list-style:none; display:flex; flex-direction:column; gap:2px; }
+  .skill-cat li{
+    font-size:15.5px;
+    color:var(--gray-800,#333);
+    padding:9px 4px;
+    font-weight:400;
+    border-radius:3px;
+    transition:background .2s var(--ease), padding-left .2s var(--ease), color .2s var(--ease);
+  }
+  .skill-cat li:hover{
+    background:var(--gray-100);
+    padding-left:10px;
+    color:var(--black);
+  }
+
+  /* trainings */
+  .training-item{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--gray-200);
+  }
+  .training-item:first-child{ border-top:none; padding-top:0; }
+  .training-year{ font-family:var(--mono); font-size:12.5px; color:var(--gray-600); padding-top:2px; }
+  .training-name{ font-size:16px; color:var(--black); font-weight:500; }
+  .training-org{ font-size:13.5px; color:var(--gray-600); margin-top:5px; font-weight:300; }
+
+  /* education + languages */
+  .two-col{ display:grid; grid-template-columns:1.3fr 1fr; gap:60px; }
+  .edu-item + .edu-item{ margin-top:28px; }
+  .edu-year{ font-family:var(--mono); font-size:12px; color:var(--gray-600); }
+  .edu-title{ font-family:var(--serif); font-size:18.5px; font-weight:600; color:var(--black); margin-top:7px; }
+  .edu-org{ font-size:14px; color:var(--gray-600); margin-top:4px; font-weight:300; }
+
+  .lang-list{ display:flex; flex-direction:column; gap:15px; }
+  .lang-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding-bottom:11px; border-bottom:1px solid var(--gray-200);
+    font-size:15.5px;
+  }
+  .lang-row span:first-child{ color:var(--black); font-weight:500; }
+  .lang-row span:last-child{
+    font-family:var(--mono); font-size:11.5px; color:var(--gray-600);
+    letter-spacing:0.05em; text-transform:uppercase;
+  }
+
+  footer{ padding-top:8px; }
+  .footer-meta{
+    font-family:var(--mono); font-size:12px; color:var(--gray-500);
+    letter-spacing:0.04em;
+  }
+
+  /* ================= RESPONSIVE ================= */
+
+  @media (max-width:980px){
+    :root{ --sidebar-w:280px; }
+    main{ padding:72px 40px 90px; }
+  }
+
+  @media (max-width:760px){
+    body{ font-size:16px; }
+
+    /* sidebar becomes a fixed slide-down panel triggered by a top bar */
+    .sidebar{
+      position:fixed;
+      top:0; left:0;
+      width:100%;
+      height:auto;
+      max-height:100vh;
+      padding:0;
+      overflow:visible;
+      z-index:100;
+    }
+
+    .sb-topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:16px 20px;
+      background:var(--black);
+      position:relative;
+      z-index:2;
+    }
+    .sb-topbar-id{ display:flex; align-items:center; gap:12px; }
+    .sb-topbar .avatar{ width:42px; height:42px; padding:2px; }
+    .sb-topbar .sb-name{
+      font-size:clamp(14.5px,4vw,16.5px); margin-top:0; line-height:1.2; white-space:nowrap;
+    }
+    .sb-topbar .sb-name br{ display:none; }
+    .sb-topbar .sb-name::after{ content:""; }
+
+    /* real hamburger button */
+    .sb-toggle{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:5px;
+      width:34px; height:34px;
+      background:none;
+      border:1px solid var(--sb-line);
+      border-radius:4px;
+      cursor:pointer;
+      flex-shrink:0;
+      padding:0;
+      align-items:center;
+    }
+    .sb-toggle span{
+      display:block;
+      width:16px; height:1px;
+      background:var(--sb-text);
+      transition:transform .3s var(--ease), opacity .3s var(--ease);
+    }
+    .sb-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+    .sb-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+    .sb-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+
+    /* collapsible content: avatar/role/tag block + nav + contact */
+    .sb-menu{
+      display:block;
+      max-height:0;
+      overflow:hidden;
+      background:var(--charcoal);
+      transition:max-height .4s var(--ease);
+    }
+    .sidebar.open .sb-menu{ max-height:80vh; overflow-y:auto; }
+
+    .sb-menu-inner{ display:block; padding:8px 24px 32px; }
+
+    .sb-menu-inner > .avatar, .sb-menu-inner > .sb-name{ display:none; }
+    .sb-menu .sb-role{ display:block; margin-top:20px; }
+    .sb-menu .sb-tag{ display:block; max-width:none; }
+    .sb-menu .sb-contact{ display:flex; margin-top:28px; padding-top:24px; }
+
+    main{ margin-left:0; padding:100px 22px 64px; }
+    .hero .lede{ font-size:16.5px; }
+    .stats{ gap:28px 32px; margin-top:38px; }
+    .two-col{ grid-template-columns:1fr; gap:44px; }
+    .tl-item{ grid-template-columns:1fr; gap:10px; padding:26px 0; }
+    .tl-ref .range{ display:inline; margin-left:8px; }
+    .training-item{ grid-template-columns:1fr; gap:6px; }
+    .tl-item:hover{ transform:none; }
+    section{ padding-bottom:56px; margin-bottom:56px; }
+  }
+
+  @media (max-width:400px){
+    .hero h1{ font-size:34px; }
+    .stat .num{ font-size:26px; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-topbar">
+    <div class="sb-topbar-id">
+      <div class="avatar"><img src="photo.jpg" alt="Photo de Temkit Merouane"></div>
+      <div class="sb-name">Temkit Merouane</div>
+    </div>
+    <button class="sb-toggle" id="sbToggle" aria-expanded="false" aria-controls="sbMenu" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="sb-menu" id="sbMenu">
+    <div class="sb-menu-inner">
+      <div class="avatar"><img src="photo.jpg" alt="Photo de Temkit Merouane"></div>
+      <div class="sb-name">Temkit<br>Merouane</div>
+      <div class="sb-role">Data Analyste &amp; Chef de Projet Data</div>
+      <div class="sb-tag">Automatisation, BI &amp; conception d'outils d'aide à la décision.</div>
+
+      <nav class="sb-nav">
+        <a href="#profil" data-nav>Profil</a>
+        <a href="#experience" data-nav>Expérience</a>
+        <a href="#competences" data-nav>Compétences</a>
+        <a href="#formations" data-nav>Formations</a>
+        <a href="#formation-langues" data-nav>Éducation</a>
+      </nav>
+
+      <div class="sb-contact">
+        <a href="tel:+213555034855">+213 555 034 855</a>
+        <a href="mailto:temkit.merouane@gmail.com">temkit.merouane@gmail.com</a>
+        <span>Tipaza, Algérie</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main>
+
+  <section class="hero reveal" id="hero">
+    <h1>Temkit Merouane</h1>
+    <div class="sub">Data Analyste &amp; Chef de Projet Data — Ministère de l'Habitat, de l'Urbanisme et de l'Aménagement du Territoire</div>
+    <p class="lede">
+      Architecte de formation doté d'une forte expertise Data, j'ai évolué de la gestion
+      opérationnelle locale au pilotage stratégique à l'échelle nationale. Ma force réside
+      dans une double compétence : la maîtrise des enjeux institutionnels et métiers, alliée
+      à la conception de systèmes de reporting modernes.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num">2 500+</div>
+        <div class="label">Projets d'équipements publics suivis</div>
+      </div>
+      <div class="stat">
+        <div class="num">3 000+</div>
+        <div class="label">Logements sociaux — suivi raccordements</div>
+      </div>
+      <div class="stat">
+        <div class="num">4</div>
+        <div class="label">Postes à responsabilité depuis 2017</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="profil reveal" id="profil">
+    <div class="eyebrow">Profil</div>
+    <p>
+      Mon objectif est de transformer des données complexes en indicateurs clairs pour
+      faciliter la prise de décision exécutive. Ce parcours d'architecte, ancré dans les
+      enjeux de terrain, s'est progressivement structuré autour de la donnée : structuration
+      de bases, automatisation des tableaux de bord, et réduction des délais de
+      consolidation de plusieurs jours à quelques heures.
+    </p>
+  </section>
+
+  <section class="reveal" id="experience">
+    <div class="eyebrow">Expérience</div>
+    <h2>Parcours professionnel</h2>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-ref">RÉF. 2024–26<span class="range">Nov. 2024 — Présent</span></div>
+        <div>
+          <div class="tl-role">Chef de Projet Data &amp; Suivi de Programme</div>
+          <div class="tl-org">Ministère de l'Habitat, de l'Urbanisme et de l'Aménagement du Territoire</div>
+          <ul class="tl-points">
+            <li><strong>Pilotage stratégique :</strong> direction d'un portefeuille national comprenant plus de 2 500 projets d'équipements publics.</li>
+            <li><strong>Optimisation des processus :</strong> déploiement d'un dispositif de veille identifiant les blocages lors du phasage de lancement.</li>
+            <li><strong>Création d'outils BI :</strong> conception et déploiement de tableaux de bord dynamiques, réduisant les délais de consolidation des données de plusieurs jours.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-ref">RÉF. 2024<span class="range">Avril 2024 — Nov. 2024</span></div>
+        <div>
+          <div class="tl-role">Responsable de la Cellule de l'Organisation, des Systèmes d'Information et de la Communication</div>
+          <div class="tl-org">OPGI de Tipaza</div>
+          <ul class="tl-points">
+            <li><strong>Alignement des objectifs</strong> et coordination entre différents départements pour assurer le suivi des opérations, du lancement jusqu'à l'attribution des logements.</li>
+            <li><strong>Structuration des bases de données</strong> pour fluidifier l'élaboration des bilans d'avancement mensuels et trimestriels.</li>
+            <li><strong>Représentation</strong> de la Direction Générale lors des réunions stratégiques aux niveaux local et central.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-ref">RÉF. 2021–24<span class="range">Oct. 2021 — Avril 2024</span></div>
+        <div>
+          <div class="tl-role">Architecte / Chef de Projet chargé du suivi opérationnel</div>
+          <div class="tl-org">OPGI de Tipaza</div>
+          <ul class="tl-points">
+            <li>Suivi administratif, technique et financier pour les raccordements en électricité et gaz de plus de 3 000 logements sociaux.</li>
+            <li>Membre de la commission d'ouverture des plis / d'évaluation des offres.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-ref">RÉF. 2017–18<span class="range">Nov. 2017 — Oct. 2018</span></div>
+        <div>
+          <div class="tl-role">Architecte — Service Instruments d'Urbanisme</div>
+          <div class="tl-org">Direction de l'Urbanisme, de l'Architecture et de la Construction d'Alger (DUAC)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="competences">
+    <div class="eyebrow">Compétences clés</div>
+    <h2>Champs d'expertise</h2>
+
+    <div class="skill-grid">
+      <div class="skill-cat">
+        <h3>Gestion &amp; Pilotage</h3>
+        <ul>
+          <li>Gestion de projet</li>
+          <li>Suivi opérationnel</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h3>Data &amp; BI</h3>
+        <ul>
+          <li>Data &amp; BI</li>
+          <li>Excel analytique avancé</li>
+          <li>Power Query / Power Pivot</li>
+          <li>Tableaux de bord dynamiques</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h3>Technique</h3>
+        <ul>
+          <li>Développement &amp; automatisation</li>
+          <li>Outils IA &amp; productivité</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="formations">
+    <div class="eyebrow">Formations complémentaires</div>
+    <h2>Perfectionnement continu</h2>
+
+    <div class="training-list">
+      <div class="training-item">
+        <div class="training-year">2025</div>
+        <div>
+          <div class="training-name">Excel avancé et outils de gestion et d'analyse de données</div>
+          <div class="training-org">Centre des Techniques de l'Information &amp; de la Communication (CETTIC)</div>
+        </div>
+      </div>
+      <div class="training-item">
+        <div class="training-year">2025</div>
+        <div>
+          <div class="training-name">Réforme de la comptabilité publique en Algérie et transition vers la LOLF</div>
+          <div class="training-org">Institut Supérieur de Gestion et de Planification (ISGP)</div>
+        </div>
+      </div>
+      <div class="training-item">
+        <div class="training-year">—</div>
+        <div>
+          <div class="training-name">Développement web &amp; automatisation (en autonomie)</div>
+          <div class="training-org">Apprentissage de Python, HTML, CSS, JavaScript pour la conception de plateformes internes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="formation-langues">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">Formation</div>
+        <div class="edu-item">
+          <div class="edu-year">2010 — 2015</div>
+          <div class="edu-title">Master 2 en Architecture — Projet Urbain</div>
+          <div class="edu-org">Université Saad Dahleb de Blida</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-year">2016</div>
+          <div class="edu-title">Diplôme d'Études en Langue Française (DELF B2)</div>
+          <div class="edu-org">Institut Français d'Alger</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow">Langues</div>
+        <div class="lang-list">
+          <div class="lang-row"><span>Arabe</span><span>Langue maternelle</span></div>
+          <div class="lang-row"><span>Français</span><span>DELF B2</span></div>
+          <div class="lang-row"><span>Anglais</span><span>Professionnel</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <div class="footer-meta">Temkit Merouane — Tipaza, Algérie — +213 555 034 855 — temkit.merouane@gmail.com</div>
+  </footer>
+
+</main>
+
+<script>
+  // Scroll-reveal for sections
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -60px 0px' });
+  revealEls.forEach(el=>revealObs.observe(el));
+
+  // Scroll-spy for sidebar nav
+  const navLinks = document.querySelectorAll('[data-nav]');
+  const sections = Array.from(navLinks).map(a=>document.querySelector(a.getAttribute('href')));
+  const spyObs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      const id = '#' + entry.target.id;
+      const link = document.querySelector(`.sb-nav a[href="${id}"]`);
+      if(!link) return;
+      if(entry.isIntersecting){
+        navLinks.forEach(l=>l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin:'-40% 0px -50% 0px', threshold:0 });
+  sections.forEach(s=>{ if(s) spyObs.observe(s); });
+
+  // Mobile hamburger menu
+  const sidebar = document.getElementById('sidebar');
+  const toggle = document.getElementById('sbToggle');
+  if(toggle){
+    toggle.addEventListener('click', ()=>{
+      const isOpen = sidebar.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // close menu after tapping a nav link
+    navLinks.forEach(link=>{
+      link.addEventListener('click', ()=>{
+        sidebar.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // reset state if viewport grows back to desktop
+    window.addEventListener('resize', ()=>{
+      if(window.innerWidth > 760){
+        sidebar.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
