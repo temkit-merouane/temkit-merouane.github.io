@@ -206,7 +206,6 @@
   }
   .hero-photo-frame img{
     width:100%; height:100%; object-fit:cover;
-    filter:grayscale(38%) contrast(1.03);
   }
   .hero-photo-tag{
     position:absolute; bottom:-14px; left:50%; transform:translateX(-50%);
@@ -271,6 +270,7 @@
   }
   .profil-body p + p{ margin-top:14px; }
   .profil-body p strong{ color:var(--ink); font-weight:700; }
+  .profil-body p{ text-align:justify; text-justify:inter-word; hyphens:auto; }
 
   .glance{
     display:flex; flex-direction:column; gap:0;
@@ -578,7 +578,7 @@
           <circle class="hc-center" cx="100" cy="100" r="2.5"/>
         </svg>
         <div class="hero-photo-frame">
-          <img src="photo.jpg" alt="Portrait de Temkit Merouane" width="250" height="250" fetchpriority="high" decoding="async">
+          <img src="photo-profil.jpg" alt="Portrait de Temkit Merouane" width="250" height="250" fetchpriority="high" decoding="async">
         </div>
         <div class="hero-photo-tag">TIPAZA, DZ</div>
       </div>
@@ -609,19 +609,11 @@
       <div class="profil-body">
         <div>
           <p>
-            <strong>Architecte urbaniste</strong> de formation (Master 2 en Projet Urbain, cursus
-            doctoral à l'EPAU), j'aborde la ville comme un système à comprendre, à piloter et à
-            gouverner. De l'instrumentation de l'urbanisme à la DUAC d'Alger jusqu'à la Direction
-            Générale des Équipements Publics, mon parcours m'a placé au cœur de la
-            <strong>gouvernance urbaine</strong>, à l'interface entre institutions, maîtres
-            d'ouvrage et territoires.
-          </p>
-          <p>
-            Ma valeur ajoutée : l'<strong>aide à la décision</strong>. Je transforme des données
-            complexes (avancement physique, situation financière, blocages opérationnels) en
-            indicateurs clairs et en tableaux de bord qui éclairent les arbitrages de la direction.
-            Grâce à la structuration des bases et à l'automatisation du reporting, les délais de
-            consolidation sont passés de plusieurs jours à quelques heures.
+            <strong>Architecte urbaniste</strong>, de la DUAC d'Alger à la Direction Générale
+            des Équipements Publics, j'agis au cœur de la <strong>gouvernance urbaine</strong>,
+            entre institutions, maîtres d'ouvrage et territoires. Ma valeur ajoutée :
+            l'<strong>aide à la décision</strong>, en transformant des données complexes en
+            indicateurs clairs qui éclairent les arbitrages de la direction.
           </p>
         </div>
         <dl class="glance">
